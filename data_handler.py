@@ -53,7 +53,7 @@ def date(date_value):
 #Part 1 Req 2
 #Part 2 Req 3
 def stream_break_records(df):
-    """Creates a dictionary for records for ease of access"""
+    """Creates a dictionary for records"""
     #Part 1 Req 6
     for idx, row in df.iterrows():
         loc = row.get("Incident Address")
@@ -86,11 +86,10 @@ def get_locations(records):
 
 #Part 1 Req 10
 if __name__ == "__main__":
-    # Local testing 
     try:
-        raw_df = import_csv()
-        print(f"Founf {len(raw_df)} rows.")
-        recent = filter_records(stream_break_records(raw_df))
-        print(f"Records from 2020: {len(recent)}")
+        df = import_csv()
+        print(f"Found {len(df)} rows.")
+        recent = filter_records(stream_break_records(df))
+        print(f", and {len(recent)} records passed")
     except (FileNotFoundError, ValueError):
         print(f"Error!")

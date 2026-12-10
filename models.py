@@ -91,4 +91,4 @@ if __name__   ==   "__main__":
 
     print(reg)
     for pipe in reg.pipes:  
-        print(" ", pipe)
+        print(pipe)
