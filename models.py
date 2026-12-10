@@ -9,7 +9,7 @@ Description: Creates pipe sections and groups them together
 #part  1 req 9  above 
 
 #part 1 req  1
-class PipeSegment:
+class Pipe:
     """Stores one unique NYC pipe and its break dates"""
 
     def __init__(self, pipe_id, location, break_date=None):
@@ -38,13 +38,13 @@ class PipeSegment:
     def __eq__(self, other):
         """Checks if two pipes are duplicates"""
         #part  1 req  6
-        if not isinstance(other, PipeSegment):
+        if not isinstance(other, Pipe):
             return False
         return self.pipe_id  ==  other.pipe_id and self.location.lower() == other.location.lower()
 
 #part  1 req 1
-class PipeRegistry:
-    """Holds all unique PipeSegment objects (composition)"""
+class Pipe_Network:
+    """Holds all unique Pipe objects (composition)"""
 
     #initialization
     def __init__(self, city):
@@ -84,10 +84,10 @@ class PipeRegistry:
 #part 1  req 10
 if __name__   ==   "__main__":
     # local  testing
-    reg = PipeRegistry("NYC")
-    reg.add_pipe(PipeSegment("1", "Broadway"))
-    reg.add_pipe(PipeSegment("2", "5th"))
-    reg.add_pipe(PipeSegment("2", "5th"))  # Duplicate test
+    reg = Pipe("NYC")
+    reg.add_pipe(Pipe_Network("1", "Broadway"))
+    reg.add_pipe(Pipe("2", "5th"))
+    reg.add_pipe(Pipe("2", "5th"))  # Duplicate test
 
     print(reg)
     for pipe in reg.pipes:  
