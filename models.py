@@ -1,3 +1,4 @@
+#Part 1 Req 9 
 """
 Module: models.py
 Team: Jeffrey Ober, Andy Lian, Michael Lugo
@@ -6,23 +7,22 @@ Course:  AAI-551 WS
 Date: 12/9/26
 Description: Creates pipe sections and groups them together
 """
-#part  1 req 9  above 
 
 #part 1 req  1
 class Pipe:
     """Stores one unique NYC pipe and its break dates"""
 
-    def __init__(self, pipe_id, location, break_date=None):
+    def __init__(self, pipe_id, location):
         #part 1 req 7
-        self.pipe_id =  str(pipe_id)
+        self.pipe_id =   str(pipe_id)
         self.location  = str(location)
-        self.dates = [break_date] if break_date is not None  else []  
+        self.dates =  []  
 
-    #edge  case  if data is missing 
+    #edgecase  if data is missing 
     def add_date(self, break_date):
         """Adds a break date if not already saved"""
         #part 1 req  6
-        if break_date is not None and break_date not in self.dates:
+        if break_date is not None:
             return None
 
     def count_breaks(self):
@@ -32,34 +32,29 @@ class Pipe:
     #part 1 req  8
     def __str__(self):
         """Quick summary string for printing"""
-        return f"Pipe {self.pipe_id} | {self.location} | Breaks: {self.count_breaks()}"
+        return f"Pipe {self.pipe_id} is at {self.location} w/ {self.count_breaks()} breaks"
 
-    #part 1  req 8
     def __eq__(self, other):
         """Checks if two pipes are duplicates"""
-        #part  1 req  6
         if not isinstance(other, Pipe):
             return False
         return self.pipe_id  ==  other.pipe_id and self.location.lower() == other.location.lower()
 
-#part  1 req 1
 class Pipe_Network:
     """Holds all unique Pipe objects (composition)"""
 
-    #initialization
     def __init__(self, city):
-        #part  1 req 7
         self.city  = city
         self.pipes =  []      
         self.pipe_map = {} 
 
     def add_pipe(self, new_pipe):
-        """Adds a pipe or merges dates if it is a duplicate"""
-        #part  1 req 6
+        """Adds a pipe or eliminates duplciate dates """
         for pipe in self.pipes:
-            if pipe == new_pipe: 
+            if pipe==new_pipe: 
                 for day in new_pipe.dates:
                     pipe.add_date(day)
+                # Saves pipe only when both match in the iteration
                 self.save_info(pipe)
                 return False
 
@@ -75,19 +70,19 @@ class Pipe_Network:
             "dates": pipe.dates,
         }
 
-    #part 1 req 8
     def __str__(self):
         """Returns good pipe data""" 
-        return f"({self.city}): {len(self.pipes)} unique pipes"   
+        print(" ")
+        return f"There are {len(self.pipes)} pipes in the network "
 
 
-#part 1  req 10
+#Part  1  req 10
 if __name__   ==   "__main__":
     # local  testing
-    reg = Pipe("NYC")
-    reg.add_pipe(Pipe_Network("1", "Broadway"))
+    reg = Pipe_Network("NYC")
+    reg.add_pipe(Pipe("1", "Broadway"))
     reg.add_pipe(Pipe("2", "5th"))
-    reg.add_pipe(Pipe("2", "5th"))  # Duplicate test
+    reg.add_pipe(Pipe("2", "5th"))  #check if duplicate works as anticipated 
 
     print(reg)
     for pipe in reg.pipes:  
