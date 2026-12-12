@@ -102,3 +102,62 @@ class Broken:
             }
 
         return self.results
+
+    def lifespan(self, risk, limit=0.80, max_years=50):
+        """Counts years until total risk hits the limit"""
+        #edge case
+        if risk< 0.0 or risk > 1.0:
+            raise ValueError("Result not in range")
+
+        years =0
+        total_risk =0.0
+
+        #while calulates total risk increasing each year
+        while total_risk < limit and years < max_years:
+            years +=1
+            total_risk=1.0 - ((1.0 - risk) ** years)
+
+        return years
+
+    def make_curves(self, max_years=15):
+        """Compares theory risk vs actual risk over time for graphing"""
+        years=np.arange(1, max_years + 1)
+
+        #create matrix for vector math and logic
+        matrix=self.make_matrix()
+        avg_rate=float(np.mean(matrix[:, 0] / matrix[:, 1])) * 0.25 + self.base
+        theory=1.0 - np.exp(-avg_rate * years)
+
+        #run predictions first if results are empty
+        if not self.results:
+            self.predict_all()
+            #Part 2 R 1
+        risks=np.array([info["risk"] for info in self.results.values()])
+        actual=np.array([float(np.mean(1.0 - (1.0 - risks) ** output)) for output in years])
+
+        return years, theory, actual
+
+    #save data as new file to easily see failures
+    def save_csv(self, filename="prediction.csv"):
+        """Exports prediction results to a CSV file"""
+        if not self.results:
+            self.predict_all()
+        df= pd.DataFrame.from_dict(self.results, orient="index")
+        df.index.name = "Pipe_ID" 
+        df.to_csv(filename)
+        
+        return filename
+
+
+#Local testing
+if __name__ == "__main__":
+    reg = Pipe_Network("NYC")
+    reg.add_pipe(Pipe("1", "1st"))
+    pipe2 = Pipe("2", "2nd")
+    pipe2.dates = [pd.Timestamp("2020"), pd.Timestamp("2021"), pd.Timestamp("2022")]
+    reg.add_pipe(pipe2)
+
+    model = Broken(reg)
+    output = model.predict_all()
+    for pipe_id, info in output.items():
+        print(f"{pipe_id}: {info['status']} | Risk={info['risk']:.1%} | Lifespan={info['years_remaining']} yrs")
