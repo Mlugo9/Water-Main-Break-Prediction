@@ -41,9 +41,9 @@ def save_to_dict(pipes):
 class Broken:
     """Predicts pipe break risk and years left"""
 
-    def __init__(self, base=0.075):
+    def __init__(self, registry=None, base=0.075):
         """Sets up pipe registry and tracking lists"""
-        self.registry = Pipe_Network("NYC")
+        self.registry = registry if registry is not None else Pipe_Network("NYC")
         self.base = base
         self.high_risk = []
         self.results = {}

@@ -12,18 +12,20 @@ Description: Creates pipe sections and groups them together
 class Pipe:
     """Stores one unique NYC pipe and its break dates"""
 
-    def __init__(self, pipe_id, location):
+    def __init__(self, pipe_id, location, break_date=None):
         #part 1 req 7
-        self.pipe_id =   str(pipe_id)
-        self.location  = str(location)
-        self.dates =  []  
+        self.pipe_id = str(pipe_id)
+        self.location = str(location)
+        self.dates = []
+        if break_date is not None:
+            self.add_date(break_date)
 
-    #edgecase  if data is missing 
+    #edgecase if data is missing
     def add_date(self, break_date):
         """Adds a break date if not already saved"""
-        #part 1 req  6
-        if break_date is not None:
-            return None
+        #part 1 req 6
+        if break_date is not None and break_date not in self.dates:
+            self.dates.append(break_date)
 
     def count_breaks(self):
         """Returns total number of breaks for this pipe"""
