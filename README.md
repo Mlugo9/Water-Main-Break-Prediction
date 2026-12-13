@@ -15,7 +15,28 @@ The goal of this project is to identify locations that may require additional in
 
 ## Part 1 Requirements
 
+Our project satisfies all 10 core Python engineering requirements across `data_handler.py`, `models.py`, `predictor.py`, `test_prediction.py`, and `main.ipynb`:
 
+1. Two Meaningful Classes with Composition (`models.py` & `predictor.py` — `Pipe`, `Pipe_Network`, `Broken`)
+   - `Pipe` represents a single NYC water main pipe and tracks its break dates. `Pipe_Network` uses composition to store and manage a collection of `Pipe` objects while merging duplicates, and `Broken` uses composition to hold a `Pipe_Network` object and score its risk.
+2. Two+ Meaningful Functions (`data_handler.py` & `predictor.py` — `import_csv`, `date`, `calculate_break_risk`, `save_to_dict`)
+   - Standalone functions handle reusable tasks outside the classes: `import_csv()` loads and validates the NYC dataset, `date()` converts raw timestamps, `calculate_break_risk()` computes the exponential break probability, and `save_to_dict()` organizes pipe records for quick lookup.
+3. Two+ Advanced Libraries (`data_handler.py`, `predictor.py`, & `main.ipynb` — `pandas`, `numpy`, `matplotlib`)
+   - We use `pandas` for CSV reading/writing and DataFrame handling, `numpy` for vectorized risk matrix calculations and 15-year probability curves, and `matplotlib.pyplot` in `main.ipynb` to graph theoretical vs. actual break probabilities.
+4. 
+5. Meaningful Data I/O (`data_handler.py` & `predictor.py` — `pd.read_csv`, `df.to_csv`)
+   - `import_csv()` reads real NYC Open Data water main break records from `cd_18_-_water_main_break_20261208.csv`, and `Broken.save_csv()` exports the final pipe risk scores, statuses, and remaining lifespan estimates to `prediction.csv`.
+6. Two+ Loops (`for` / `while`) & Two+ `if` Statements (`models.py` & `predictor.py`)
+   - We use `for` loops to iterate through CSV rows, check for duplicate pipes in `Pipe_Network.add_pipe()`, and score each pipe in `Broken.predict_all()`. We use a `while` loop in `Broken.lifespan()` to count years until cumulative failure risk hits the 80% limit, alongside `if`/`elif`/`else` logic to sort pipes into `HIGH`, `MODERATE`, and `LOW` risk buckets.
+7. Two Mutable & Two Immutable Data Types (`models.py` & `predictor.py`)
+   - **Mutable:** `list` (`self.dates`, `self.pipes`, `self.high_risk`) and `dict` (`self.pipe_map`, `self.results`).
+   - **Immutable:** `str` (`self.pipe_id`, `self.location`, risk labels) and `int`/`float` (`self.base`, `years`, `risk`).
+8. `__str__()` Method & Operator Overloading (`models.py` — `Pipe.__str__`, `Pipe_Network.__str__`, `Pipe.__eq__`)
+   - Both `Pipe` and `Pipe_Network` implement `__str__()` for readable status printouts, and `Pipe` overloads the equality operator (`__eq__`) so `Pipe_Network.add_pipe()` can detect duplicate pipes by ID and location.
+9. Header Information, Docstrings, & Comments (`data_handler.py`, `models.py`, & `predictor.py`)
+   - Every Python module includes a top header block (module name, team members, author, course, date, and description), docstrings immediately under every class and function, and inline comments explaining key logic and edge cases.
+10. `__name__` Guard (`models.py` & `predictor.py` — `if __name__ == "__main__":`)
+    - Our modules include `if __name__ == "__main__":` blocks so each file can be tested locally on sample pipes without executing test code when imported into `main.ipynb`.
 
 ## Part 2 Requirements
 Beyond the object-oriented pipeline, our system incorporates the requirements for the project to keep data processing fast, readable, and memory-efficient:
