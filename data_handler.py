@@ -39,17 +39,20 @@ def date(date_value):
     except ValueError:
         return None
 
-
 #part 2 req 3
 def stream_break_records(df):
     """Creates a dictionary for records"""
     for idx, row in df.iterrows():
         loc = row.get("Incident Address")
+
+        if pd.isna(loc) or not str(loc).strip():
+            continue
+
+        location = " ".join(str(loc).upper().split())
+
         yield {
-            "segment_id": str(row.get("Unique Id", 
-                                      f"SEG-{idx}")),
-            "location": str(loc) if pd.notna(loc) 
-                                        else "Unknown",
+            "segment_id": location,
+            "location": location,
             "break_date": date(row.get("Created Date")),
         }
 
