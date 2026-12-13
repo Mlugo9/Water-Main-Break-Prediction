@@ -109,4 +109,14 @@ YouTube Unlisted Link:
   - Implemented exponential hazard risk modeling and HIGH/MODERATE/LOW risk classification
   - Built the pipe lifespan estimator and 15-year theoretical vs. actual risk curve generator
   - Added CSV export functionality (`prediction.csv`)
-  - Integrated prediction logic into `main.ipynb` 
+  - Integrated prediction logic into `main.ipynb`
+
+### Jeffrey Ober
+
+- Email: jober@stevens.edu
+- Stevens ID:** 20020040
+- Contributions:
+  - Found and cleaned the NYC Water Main Break open-source dataset for direct input into the prediction model
+  - Coded `data_handler.py` to import the CSV, parse dates, stream records, and filter entries from 2020 onward
+  - Coded `models.py`, defining the `Pipe` and `Pipe_Network` classes and handling duplicate pipe entries
+  - Integrated and imported the data and model modules into `main.ipynb`
