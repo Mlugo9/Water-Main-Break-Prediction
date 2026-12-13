@@ -99,3 +99,14 @@ YouTube Unlisted Link:
   - Fixed the grouping of recurring complaints by address
   - Developed project documentation and execution instructions
 
+
+### Andy Lian
+
+- Email: alian@stevens.edu
+- Stevens ID: 20023462
+- Contributions:
+  - Developed `predictor.py` (`Broken` class, `calculate_break_risk`, and `save_to_dict`)
+  - Implemented exponential hazard risk modeling and HIGH/MODERATE/LOW risk classification
+  - Built the pipe lifespan estimator and 15-year theoretical vs. actual risk curve generator
+  - Added CSV export functionality (`prediction.csv`)
+  - Integrated prediction logic into `main.ipynb` 
