@@ -23,7 +23,8 @@ Our project satisfies all 10 core Python engineering requirements across `data_h
    - Standalone functions handle reusable tasks outside the classes: `import_csv()` loads and validates the NYC dataset, `date()` converts raw timestamps, `calculate_break_risk()` computes the exponential break probability, and `save_to_dict()` organizes pipe records for quick lookup.
 3. Two+ Advanced Libraries (`data_handler.py`, `predictor.py`, & `main.ipynb` — `pandas`, `numpy`, `matplotlib`)
    - We use `pandas` for CSV reading/writing and DataFrame handling, `numpy` for vectorized risk matrix calculations and 15-year probability curves, and `matplotlib.pyplot` in `main.ipynb` to graph theoretical vs. actual break probabilities.
-4. 
+4. Two+ Exception Scenarios & Two+ Unit Tests (`predictor.py`, `data_handler.py`, & `test_prediciton.py`)
+   - The program handles exceptions such as negative break counts, invalid years, and invalid dates. We use eight Pytest test cases to verify risk calculations, exception handling, duplicate pipes, and historical break counts.
 5. Meaningful Data I/O (`data_handler.py` & `predictor.py` — `pd.read_csv`, `df.to_csv`)
    - `import_csv()` reads real NYC Open Data water main break records from `cd_18_-_water_main_break_20261208.csv`, and `Broken.save_csv()` exports the final pipe risk scores, statuses, and remaining lifespan estimates to `prediction.csv`.
 6. Two+ Loops (`for` / `while`) & Two+ `if` Statements (`models.py` & `predictor.py`)
@@ -88,9 +89,9 @@ Beyond the object-oriented pipeline, our system incorporates the requirements fo
    ```
 ## Data Source
 
-The project uses publicly available NYC complaint data obtained from NYC Open Data
+The project uses publicly available NYC complaint data obtained from NYC Open Data.
 
-- Source: 
+- Source: [NYC Open Data - Water Main Break](https://data.cityofnewyork.us/Social-Services/cd-18-water-main-break/v8ur-53wt/about_data)
 - Dataset file: `cd_18_-_water_main_break_20261208.csv`
 
 The program uses historical complaint dates and incident addresses to analyze reported water main breaks
