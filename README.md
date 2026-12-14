@@ -136,7 +136,7 @@ YouTube Unlisted Link:
 ### Jeffrey Ober
 
 - Email: jober@stevens.edu
-- Stevens ID:** 20020040
+- Stevens ID: 20020040
 - Contributions:
   - Found and cleaned the NYC Water Main Break open-source dataset for direct input into the prediction model
   - Coded `data_handler.py` to import the CSV, parse dates, stream records, and filter entries from 2020 onward
