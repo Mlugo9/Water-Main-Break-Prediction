@@ -88,9 +88,9 @@ Beyond the object-oriented pipeline, our system incorporates the requirements fo
    ```
 ## Data Source
 
-The project uses publicly available NYC complaint data obtained from NYC Open Data
+The project uses publicly available NYC complaint data obtained from NYC Open Data.
 
-- Source: 
+- Source: [NYC Open Data - Water Main Break](https://data.cityofnewyork.us/Social-Services/cd-18-water-main-break/v8ur-53wt/about_data)
 - Dataset file: `cd_18_-_water_main_break_20261208.csv`
 
 The program uses historical complaint dates and incident addresses to analyze reported water main breaks
